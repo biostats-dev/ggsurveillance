@@ -88,7 +88,7 @@ test_that("geom_epicurve handles flipped aes", {
   p <- ggplot(test_dates, aes(y = date, fill = cat)) +
     geom_epicurve(date_resolution = "day") +
     geom_hline_year() +
-    scale_x_cases_5er(n = 10, n.min = 9, u5.bias = 3) +
+    scale_x_cases_5er(n = 10, min.n = 9, u5.bias = 3) +
     scale_y_date(
       date_breaks = "day", date_labels = "%d.%b",
       guide = guide_axis_nested_date(type = "fence")
@@ -103,7 +103,7 @@ test_that("geom_epicurve handles flipped aes", {
   p1 <- ggplot(test_dates, aes(y = date, fill = cat)) +
     geom_hline_year() +
     geom_epicurve(date_resolution = "day") +
-    scale_x_cases_5er(n = 10, n.min = 9, u5.bias = 3) +
+    scale_x_cases_5er(n = 10, min.n = 9, u5.bias = 3) +
     theme_mod_legend_left() +
     coord_flip()
 
@@ -115,7 +115,7 @@ test_that("geom_epicurve handles flipped aes", {
   p2 <- ggplot(test_dates, aes(y = date, fill = cat)) +
     geom_hline_year() +
     geom_epicurve(date_resolution = "day") +
-    scale_x_cases_5er(n = 10, n.min = 9, u5.bias = 3) +
+    scale_x_cases_5er(n = 10, min.n = 9, u5.bias = 3) +
     theme_mod_legend_left() +
     facet_wrap(~cat)
 

@@ -303,20 +303,21 @@ StatDiverging <- ggplot2::ggproto("StatDiverging", Stat,
     n_levels <- nlevels(data$diverging_groups)
     current_level <- unique(as.numeric(data$diverging_groups))
 
-    direction <- case_when(
+    # sort levels into left, center and right. sign: -1 = negative, 0 = neutral, 1 = positive
+    sign <- case_when(
       # Force break_pos to be the neutral category
-      (neutral_cat == "force") & current_level == break_pos ~ c(-0.5, 0.5),
+      (neutral_cat == "force") & current_level == break_pos ~ 0,
       # Force NA to be the neutral cat
-      (neutral_cat == "NA") & current_level == break_pos ~ c(-0.5, 0.5),
+      (neutral_cat == "NA") & current_level == break_pos ~ 0,
       # Split middle group if odd number of levels
-      (neutral_cat == "odd") & current_level == ((n_levels / 2) + 0.5) ~ c(-0.5, 0.5),
+      (neutral_cat == "odd") & current_level == ((n_levels / 2) + 0.5) ~ 0,
       # for odd (default) Second half is positive,
-      (neutral_cat == "odd") & (current_level > (n_levels / 2)) ~ c(0, 1),
-      # Else Split aroung break_pos (never, force, NA)
+      (neutral_cat == "odd") & (current_level > (n_levels / 2)) ~ 1,
+      # Else Split around break_pos (never, force, NA)
       # >= for never, break_pos is then the first positive
-      current_level >= break_pos ~ c(0, 1),
+      current_level >= break_pos ~ 1,
       # first half is negative (the rest)
-      T ~ c(-1, 0)
+      T ~ -1
     )
 
     data$weight <- data$weight %||% rep(1, length(data$x))
@@ -334,9 +335,13 @@ StatDiverging <- ggplot2::ggproto("StatDiverging", Stat,
         count = n,
         default_label = count,
         # prop = n / sum(n), # Can only be calculated later
-        ymin = count * direction[1],
-        ymax = count * direction[2],
-        sign = sum(direction),
+        # sign aligns all levels to 0 depending on direction, get stacked later
+        #   positive (sign =  1): [0, count]
+        #   neutral  (sign =  0): [-count / 2, count / 2]
+        #   negative (sign = -1): [-count, 0]
+        ymin = count * (sign - 1) / 2,
+        ymax = count * (sign + 1) / 2,
+        sign = sign,
         y = sign * count, # y is count * direction
         width = width,
         .size = length(data$n),

@@ -83,3 +83,13 @@ test_that("geometric_mean handles warning counting replacements correctly", {
   expected <- exp(mean(log(c(0.1, 0.1, 1, 2, 3))))
   expect_equal(gm, expected)
 })
+
+test_that("geometric_mean(warning = FALSE) only silences the warning", {
+  expect_no_warning(res_zero <- geometric_mean(c(0, 1, 2), warning = FALSE))
+  expect_no_warning(res_negative <- geometric_mean(c(-1, 1, 2), warning = FALSE))
+  expect_no_warning(res_text <- geometric_mean("a", warning = FALSE))
+
+  expect_equal(res_zero, NA_real_)
+  expect_equal(res_negative, NA_real_)
+  expect_equal(res_text, NA_real_)
+})

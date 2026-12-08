@@ -5,7 +5,7 @@
 #' with the option to replace certain values (e.g., zeros, non-positive values,
 #' or values below a user-specified threshold) before computation.
 #'
-#' @param x A numeric or complex vector of values.
+#' @param x A numeric vector of values.
 #' @param na.rm Logical. If `FALSE` (default), the presence of zero or
 #'   negative values triggers a warning and returns `NA`. If `TRUE`,
 #'   such values (and any `NA`) are removed before computing the geometric mean.
@@ -69,8 +69,8 @@
 #' @export
 geometric_mean <- function(x, na.rm = FALSE, replace_value = NULL, replace = c("all", "non-positive", "zero"),
                            warning = TRUE) {
-  if (!is.numeric(x) && !is.complex(x) & warning) {
-    cli::cli_warn("argument is not numeric: returning NA")
+  if (!is.numeric(x)) {
+    if (warning) cli::cli_warn("argument is not numeric: returning NA")
     return(NA_real_)
   }
 
@@ -86,12 +86,12 @@ geometric_mean <- function(x, na.rm = FALSE, replace_value = NULL, replace = c("
   if (!is.null(replace_value)) {
     n_replaced <- sum(f_replace(x), na.rm = TRUE)
     x[f_replace(x)] <- as.numeric(replace_value)
-    if (n_replaced != 0 & warning) cli::cli_warn("{n_replaced} value{?s} were substituted with {as.numeric(replace_value)}.")
+    if (n_replaced != 0 && warning) cli::cli_warn("{n_replaced} value{?s} were substituted with {as.numeric(replace_value)}.")
   }
 
   # Check if x is 0 or smaller
-  if (any(x <= 0, na.rm = TRUE) & !na.rm & warning) {
-    cli::cli_warn("Zero or negative values are treated as NA. Please use na.rm=TRUE to ignore them.")
+  if (any(x <= 0, na.rm = TRUE) && !na.rm) {
+    if (warning) cli::cli_warn("Zero or negative values are treated as NA. Please use na.rm=TRUE to ignore them.")
     return(NA_real_)
   }
 

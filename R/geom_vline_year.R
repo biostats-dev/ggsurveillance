@@ -14,7 +14,7 @@
 #'   * `"day"` (default): Line drawn based on the specified day for each visible year.
 #'   * `"week"` or `"isoweek"`: Line drawn based on the Monday of the specified week for each visible year.
 #'  (e.g., "W01" for new year or "W40" for start of influenza season)
-#'   * `"epiweek"`: same as week, but the line is drawn one day earlier (Sunday).
+#'   * `"epiweek"`: Line drawn based on the Sunday of the specified epiweek (US CDC).
 #' @param just Numeric offset in days (justification). Shifts the lines from the year break date.
 #' Defaults to `-0.5` for `day`, which shifts the line by half a day so it falls
 #'  between December 31 and January 1 by default.
@@ -202,10 +202,7 @@ StatLineYear <- ggplot2::ggproto("StatLineYear", Stat,
     }
 
     week <- as.numeric(stringr::str_sub(year_break, 2)) # Strip W from week (e.g. W12)
-    # The first week of the year contains January 4th
-    years <- lubridate::make_date(year_range, 1, 4) |>
-      # Get monday (ISO) or sunday (Epi) of this week and add weeks from the break point.
-      lubridate::floor_date("week", week_start = week_start) + lubridate::weeks(week - 1)
+    years <- .calc_date_from_week(year_range, week, week_start)
   }
 
   # Filter visible year breaks
@@ -225,7 +222,6 @@ StatLineYear <- ggplot2::ggproto("StatLineYear", Stat,
 
 .calc_mm_dd_from_week <- function(week) { # week as W01
   # Use 2024 since it is a leap year starting on Monday (2024-01-01).
-  paste0("2024-", week, "-1") |>
-    ISOweek::ISOweek2date() |>
+  .calc_date_from_week(2024, as.numeric(stringr::str_sub(week, 2))) |>
     format(format = "%m-%d")
 }

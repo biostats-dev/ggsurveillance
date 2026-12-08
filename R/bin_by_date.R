@@ -10,7 +10,7 @@
 #' Supported date formats are `date` and `datetime` and also commonly used character strings:
 #'   * ISO dates `"2024-03-09"`
 #'   * Month `"2024-03"`
-#'   * Week `"2024-W09"` or `"2024-W09-1"`
+#'   * ISO weeks `"2024-W09"` or `"2024-W09-1"`
 #' @param dates_from Column name containing the dates to bin. Used when x is a data.frame.
 #' @param n Numeric column with case counts (or weights). Supports quoted and unquoted column names.
 #' @param population A number or a numeric column with the population size. Used to calculate the incidence.

@@ -191,11 +191,10 @@ align_and_bin_dates_seasonal <- function(
         stringr::str_pad(width = 2, side = "left", pad = "0"),
       # str_c() propagates NA, unlike paste0()
       year_week = stringr::str_c(year, "-W", week),
-      # binned_date = ISOweek::ISOweek2date(paste(year_week, "-1))),
-      date_aligned = stringr::str_c(
-        ifelse(as.numeric(week) >= start, target_year, target_year + 1), "-W", week, "-1"
-      ) |>
-        ISOweek::ISOweek2date(),
+      date_aligned = .calc_date_from_week(
+        ifelse(as.numeric(week) >= start, target_year, target_year + 1), as.numeric(week),
+        week_start = 1
+      ),
       season = .format_season_label(year, week, start),
       # use arrange for current/last season
       current_season = .is_current_season(season),
@@ -213,13 +212,12 @@ align_and_bin_dates_seasonal <- function(
       year = lubridate::epiyear({{ dates_from }}),
       epiweek = lubridate::epiweek({{ dates_from }}) |>
         stringr::str_pad(width = 2, side = "left", pad = "0"),
-      # binned_date = ISOweek::ISOweek2date(paste(year_week, "-1))),
       # str_c() propagates NA, unlike paste0()
       year_week = stringr::str_c(year, "-W", epiweek),
-      date_aligned = stringr::str_c(
-        ifelse(as.numeric(epiweek) >= start, target_year, target_year + 1), "-W", epiweek, "-1"
-      ) |>
-        ISOweek::ISOweek2date(),
+      date_aligned = .calc_date_from_week(
+        ifelse(as.numeric(epiweek) >= start, target_year, target_year + 1), as.numeric(epiweek),
+        week_start = 7
+      ),
       season = .format_season_label(year, epiweek, start),
       # use arrange for current/last season
       current_season = .is_current_season(season),
@@ -269,6 +267,13 @@ align_and_bin_dates_seasonal <- function(
       current_season = .is_current_season(season),
       .after = {{ dates_from }}
     )
+}
+
+# Start date of a week: week 1 contains 4 January, weeks start on week_start
+# (1 = Monday for ISO weeks, 7 = Sunday for epiweeks)
+.calc_date_from_week <- function(year, week, week_start = 1) {
+  lubridate::make_date(year, 1, 4) |>
+    lubridate::floor_date("week", week_start = week_start) + lubridate::weeks(week - 1)
 }
 
 .coerce_to_date <- function(dates) {

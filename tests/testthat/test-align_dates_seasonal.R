@@ -173,6 +173,15 @@ test_that("align_dates_seasonal handles missing dates", {
   }
 })
 
+test_that("align_dates_seasonal keeps epiweek 53 and epiweek 1 apart", {
+  # Epiyear 2025 has an epiweek 53, but ISO year 2025 has no week 53
+  df <- data.frame(date = as.Date(c("2025-12-21", "2025-12-28", "2026-01-04", "2026-01-11")))
+  result <- align_dates_seasonal(df, date, date_resolution = "epiweek")
+
+  # Consecutive epiweeks stay one week apart
+  expect_equal(as.numeric(diff(result$date_aligned)), c(7, 7, 7))
+})
+
 test_that("align_dates_seasonal errors on invalid inputs", {
   dates <- seq(as.Date("2020-01-01"), as.Date("2024-03-01"), by = "week")
 

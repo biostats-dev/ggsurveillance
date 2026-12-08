@@ -76,9 +76,7 @@ label_skip <- function(n = 2, start = c("left", "right"), labeller = NULL) {
     if (start == "right") start <- (length(non_na)) %% n
 
     # Apply skip pattern only to non-NA positions
-    show_positions <- seq_along(non_na) %% n == start
-    # The documentation states every nth label is shown. Just to be technically correct.
-    if (n == 1) show_positions <- !show_positions
+    show_positions <- seq_along(non_na) %% n == start %% n
 
     # Create boolean vector of the length of x
     show_label <- logical(length(x)) # FALSE

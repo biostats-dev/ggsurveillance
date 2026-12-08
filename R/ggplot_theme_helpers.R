@@ -43,22 +43,21 @@ theme_mod_remove_panel_grid <- function() {
 theme_mod_rotate_x_axis_labels <- function(angle = 90, margin_top = 2, vjust = 0.4, hjust = 0, ...) {
   ggplot2::theme(axis.text.x = ggplot2::element_text(
     angle = -angle, vjust = vjust, hjust = hjust,
-    margin = margin(t = margin_top)
-  ), ...)
+    margin = ggplot2::margin(t = margin_top), ...
+  ))
 }
 #' @rdname theme_mod_rotate_axis_labels
 #' @export
-theme_mod_rotate_x_axis_labels_90 <- function(angle = 90, ...) theme_mod_rotate_x_axis_labels(angle = angle)
+theme_mod_rotate_x_axis_labels_90 <- function(angle = 90, ...) theme_mod_rotate_x_axis_labels(angle = angle, ...)
 #' @rdname theme_mod_rotate_axis_labels
 #' @export
-theme_mod_rotate_x_axis_labels_45 <- function(angle = 45, ...) theme_mod_rotate_x_axis_labels(angle = angle)
+theme_mod_rotate_x_axis_labels_45 <- function(angle = 45, ...) theme_mod_rotate_x_axis_labels(angle = angle, ...)
 #' @rdname theme_mod_rotate_axis_labels
 #' @export
-theme_mod_rotate_x_axis_labels_30 <- function(angle = 30, ...) theme_mod_rotate_x_axis_labels(angle = angle)
+theme_mod_rotate_x_axis_labels_30 <- function(angle = 30, ...) theme_mod_rotate_x_axis_labels(angle = angle, ...)
 #' @rdname theme_mod_rotate_axis_labels
 #' @export
-theme_mod_rotate_x_axis_labels_60 <- function(angle = 60, ...) theme_mod_rotate_x_axis_labels(angle = angle)
-# testthat::expect_identical(theme_rotate_x_axis_labels(), theme(axis.text.x = element_text(angle = -90, vjust = 0.5)))
+theme_mod_rotate_x_axis_labels_60 <- function(angle = 60, ...) theme_mod_rotate_x_axis_labels(angle = angle, ...)
 #' @rdname theme_mod_rotate_axis_labels
 #' @export
 theme_mod_rotate_y_axis_labels <- function(angle = 90, hjust = 0.5, vjust = 0, ...) {

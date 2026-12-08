@@ -110,6 +110,7 @@ label_power10 <- function(decimal.mark = NULL, digits = 3, scale = 1, prefix = "
 
     mant <- parts[, 1]
     expn <- as.integer(parts[, 2])
+    sign <- ifelse(substr(mant, 1, 1) == "-", "-", "")
 
     # Escape non . decimal marks like ,
     if (decimal.mark != ".") {
@@ -130,11 +131,10 @@ label_power10 <- function(decimal.mark = NULL, digits = 3, scale = 1, prefix = "
       }
     }
 
-    sign <- ifelse(substr(mant, 1, 1) == "-", "-", "")
-
     # Formatting depending on exponent
     dplyr::case_when(
       is.na(x) ~ NA_character_,
+      magnitude_only & x == 0 ~ "0",
       magnitude_only & expn == 0 ~ paste0(sign, "1"),
       expn == 0 ~ mant,
       magnitude_only & expn == 1 ~ paste0(sign, "10"),

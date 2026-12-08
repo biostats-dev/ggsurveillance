@@ -26,6 +26,13 @@ test_that("label_skip handles start parameter correctly", {
   expect_identical(skip_labels_pos5(1:10), c("", "2", "", "", "5", "", "", "8", "", ""))
 })
 
+test_that("label_skip(n = 1) shows every label for any start", {
+  x <- c("a", "b", "c")
+  expect_equal(label_skip(n = 1, start = "right")(x), x)
+  expect_equal(label_skip(n = 1, start = 1)(x), x)
+  expect_equal(label_skip(n = 1, start = 2)(x), x)
+})
+
 test_that("label_skip handles NA values correctly", {
   # Test with NA values in input
   test_labels <- c(NA, 1, 2, 3, 4, 5, NA)

@@ -263,6 +263,16 @@ test_that("label_power10 magnitude_only handles edge cases correctly", {
   expect_identical(text_results[3], "10^-3") # 0.001 = 1.0 x 10^-3
   expect_identical(text_results[4], "10^-2") # 0.01 = 1.0 x 10^-2
 })
+
+test_that("label_power10 keeps the minus sign with decimal.mark and magnitude_only", {
+  result <- label_power10(decimal.mark = ",", magnitude_only = TRUE)(c(-1000, 1000))
+  expect_identical(sapply(result, deparse), c("-10^3", "10^3"))
+})
+
+test_that("label_power10 labels zero as 0 with magnitude_only", {
+  result <- label_power10(magnitude_only = TRUE)(c(0, 1000))
+  expect_identical(sapply(result, deparse), c("0", "10^3"))
+})
 test_that("label_power10 handles NA values correctly", {
   labeller <- label_power10()
 

@@ -38,14 +38,14 @@ NULL
 
 #' @rdname scale_continuous_diverging
 #' @export
-scale_x_continuous_diverging <- function(name = waiver(), limits = waiver(), labels = NULL,
+scale_x_continuous_diverging <- function(name = waiver(), limits = waiver(), labels = waiver(),
                                          transform = "identity", ...,
                                          breaks = waiver(), n.breaks = NULL,
                                          expand = waiver(), position = "bottom") {
   labeller <- .define_diverging_labeller(labels)
 
   # Replace with ggplot2::is_waiver(limits) for future ggplot2 versions
-  if (inherits(limits, "waiver")) limits <- limit_symmetrical
+  if (inherits(limits, "waiver")) limits <- .limit_symmetrical
 
   ggplot2::scale_x_continuous(
     name = name,
@@ -62,14 +62,14 @@ scale_x_continuous_diverging <- function(name = waiver(), limits = waiver(), lab
 
 #' @rdname scale_continuous_diverging
 #' @export
-scale_y_continuous_diverging <- function(name = waiver(), limits = waiver(), labels = NULL,
+scale_y_continuous_diverging <- function(name = waiver(), limits = waiver(), labels = waiver(),
                                          transform = "identity", ...,
                                          breaks = waiver(), n.breaks = NULL,
                                          expand = waiver(), position = "left") {
   labeller <- .define_diverging_labeller(labels)
 
   # Replace with ggplot2::is_waiver(limits) for future ggplot2 versions
-  if (inherits(limits, "waiver")) limits <- limit_symmetrical
+  if (inherits(limits, "waiver")) limits <- .limit_symmetrical
 
   ggplot2::scale_y_continuous(
     name = name,
@@ -87,7 +87,7 @@ scale_y_continuous_diverging <- function(name = waiver(), limits = waiver(), lab
 # Labeller for diverging scales: labels show absolute values, i.e. without the sign
 .define_diverging_labeller <- function(labels) {
   # labels are transformed with abs to remove the sign by default
-  if (is.null(labels) || inherits(labels, "waiver")) {
+  if (inherits(labels, "waiver")) {
     abs
   # if labels are a list of functions compose, else treat them as labels
   } else if (is.function(labels) || (is.list(labels) && all(vapply(labels, is.function, logical(1))))) {
@@ -98,7 +98,7 @@ scale_y_continuous_diverging <- function(name = waiver(), limits = waiver(), lab
 }
 
 # This function creates symmetrical limits around 0 (offset).
-limit_symmetrical <- function(x, center = 0) {
+.limit_symmetrical <- function(x, center = 0) {
   limits <- c(-1, 1) * max(abs(x - center)) + center
   # respect transform = "reverse"
   if (x[1] > x[2]) rev(limits) else limits

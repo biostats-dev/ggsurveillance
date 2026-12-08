@@ -225,13 +225,24 @@ test_that("continuous_diverging scales don't treat character labels as function 
   expect_equal(get_guide_data(p, "y")$.label, c("min", "mean", "max"))
 })
 
-test_that("limit_symmetrical returns symmetrical limits and keeps their order", {
-  expect_equal(limit_symmetrical(c(2, 5)), c(-5, 5))
-  expect_equal(limit_symmetrical(c(0, 5)), c(-5, 5))
-  expect_equal(limit_symmetrical(c(-3, 5)), c(-5, 5))
+test_that("continuous_diverging scales show no labels for labels = NULL", {
+  p <- ggplot(data.frame(x = c(-2, 2), y = c(-2, 2)), aes(x, y)) +
+    geom_point() +
+    scale_x_continuous_diverging(labels = NULL) +
+    scale_y_continuous_diverging(labels = NULL)
+
+  # like ggplot2: breaks without labels
+  expect_null(get_guide_data(p, "x")$.label)
+  expect_null(get_guide_data(p, "y")$.label)
+})
+
+test_that(".limit_symmetrical returns symmetrical limits and keeps their order", {
+  expect_equal(.limit_symmetrical(c(2, 5)), c(-5, 5))
+  expect_equal(.limit_symmetrical(c(0, 5)), c(-5, 5))
+  expect_equal(.limit_symmetrical(c(-3, 5)), c(-5, 5))
   # transform = "reverse" passes the limits in descending order
-  expect_equal(limit_symmetrical(c(5, 2)), c(5, -5))
-  expect_equal(limit_symmetrical(c(2, 5), center = 1), c(-3, 5))
+  expect_equal(.limit_symmetrical(c(5, 2)), c(5, -5))
+  expect_equal(.limit_symmetrical(c(2, 5), center = 1), c(-3, 5))
 })
 
 test_that("continuous_diverging scales use ggplot2 limits for limits = NULL", {

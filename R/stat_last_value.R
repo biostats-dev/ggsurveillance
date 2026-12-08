@@ -217,7 +217,7 @@ geom_text_last_value_repel <- function(mapping = NULL, data = NULL,
                                        expand_rel = 0.035, expand_add = 0,
                                        labeller = NULL, hjust = 0, direction = "y", min.segment.length = 0.5,
                                        ..., na.rm = FALSE, show.legend = FALSE, inherit.aes = TRUE) {
-  rlang::check_installed("ggrepel", reason = "for geom_label_last_value_repel().")
+  rlang::check_installed("ggrepel", reason = "for geom_text_last_value_repel().")
   ggplot2::layer(
     geom = ggrepel::GeomTextRepel,
     mapping = mapping,
@@ -247,8 +247,6 @@ geom_text_last_value_repel <- function(mapping = NULL, data = NULL,
 #' @format NULL
 #' @usage NULL
 #' @export
-
-# TODO: Add x0 to docs
 StatLastValue <- ggproto("StatLastValue", Stat,
   required_aes = c("x", "y"),
   extra_params = c("na.rm", "nudge_rel", "nudge_add", "expand_rel", "expand_add", "labeller"),
@@ -261,16 +259,16 @@ StatLastValue <- ggproto("StatLastValue", Stat,
     params$labeller <- params$labeller %||% identity
     params
   },
+  # If TRUE, change stat return values for ggrepel
+  ggrepel = FALSE,
   # No flipped orientation: for time on the y-axis use coord_flip()
-  compute_group = function(data, scales,
+  compute_group = function(self, data, scales,
                            nudge_rel = 0, nudge_add = 0, expand_rel = 0, expand_add = 0,
                            labeller, ...) {
     scale_width <- diff(scales$x$range$range)
 
-    # data$label <- data$label %||% data$y
-    # last y, last x? label as default after_stat?
     data <- data |>
-      dplyr::slice_max(order_by = x, n = 1, with_ties = FALSE) |> # warning? return only 1?
+      dplyr::slice_max(order_by = x, n = 1, with_ties = FALSE) |>
       dplyr::mutate(
         x0 = x,
         x = x + nudge_rel * scale_width + nudge_add, # recalc x depending on length of x-axis (scale)
@@ -285,6 +283,11 @@ StatLastValue <- ggproto("StatLastValue", Stat,
         dplyr::mutate(label = labeller(label))
     }
 
+    # ggrepel draws the label at nudge_x and a segment back to the data point (x)
+    if (self$ggrepel) {
+      data <- dplyr::mutate(data, nudge_x = x, x = x0)
+    }
+
     data
   },
   dropped_aes = "weight"
@@ -296,29 +299,4 @@ StatLastValue <- ggproto("StatLastValue", Stat,
 #' @format NULL
 #' @usage NULL
 #' @export
-StatLastValueRepel <- ggproto("StatLastValueRepel", StatLastValue,
-  compute_group = function(data, scales,
-                           nudge_rel = 0, nudge_add = 0, expand_rel = 0, expand_add = 0,
-                           labeller, ...) {
-    scale_width <- diff(scales$x$range$range)
-
-    data <- data |>
-      dplyr::slice_max(order_by = x, n = 1, with_ties = FALSE) |> # warning? return only 1?
-      dplyr::mutate(
-        x0 = x, # x0 is a by ggplot recognized x value (for flipping etc.)
-        x = x,
-        nudge_x = x + nudge_rel * scale_width + nudge_add, # Nudging for ggrepel (new x coordinate)
-        xmax = nudge_x + expand_rel * scale_width + expand_add, # Force extension of the x-axis scale limits
-        # back-transform y (e.g. log10) to label the original value
-        label_formatted = labeller((scales$y$get_transformation()$inverse %||% identity)(y))
-      )
-
-    # Apply labeller to label column if it exists and is numeric
-    if ("label" %in% names(data) && is.numeric(data$label)) {
-      data <- data |>
-        dplyr::mutate(label = labeller(label))
-    }
-
-    data
-  }
-)
+StatLastValueRepel <- ggproto("StatLastValueRepel", StatLastValue, ggrepel = TRUE)

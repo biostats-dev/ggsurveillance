@@ -283,6 +283,16 @@ test_that("stat_last_value works with a discrete y axis", {
   expect_equal(ld$y, 3)
 })
 
+test_that("stat_last_value uses the first row if several share the last x", {
+  p <- ggplot(data.frame(x = c(1, 2, 2), y = c(1, 5, 3)), aes(x, y)) +
+    geom_point() +
+    stat_last_value()
+
+  ld <- layer_data(p, 2)
+  expect_equal(nrow(ld), 1)
+  expect_equal(ld$y, 5)
+})
+
 test_that("stat_last_value gives a clear error for a discrete x axis", {
   p <- ggplot(data.frame(x = c("a", "b", "c"), y = 1:3), aes(x, y)) +
     geom_point() +

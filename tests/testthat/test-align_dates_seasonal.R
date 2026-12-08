@@ -148,6 +148,16 @@ test_that("align_dates_seasonal aligns day resolution by season", {
   )
 })
 
+test_that("align_dates_seasonal pads the second year of the season label", {
+  # Seasons 1999/00 and 2005/06 for all default start points
+  dates <- as.Date(c("1999-10-04", "2000-02-07", "2005-10-03", "2006-01-09"))
+
+  for (date_res in c("week", "epiweek", "month", "day")) {
+    result <- align_dates_seasonal(dates, date_resolution = date_res)
+    expect_identical(result$season, rep(c("1999/00", "2005/06"), each = 2), label = date_res)
+  }
+})
+
 test_that("align_dates_seasonal handles missing dates", {
   # Seasons 2022/23 and 2023/24 for all default start points, plus one missing date
   dates <- as.Date(c("2022-10-03", "2023-10-02", "2024-01-08", NA))

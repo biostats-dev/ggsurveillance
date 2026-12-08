@@ -168,6 +168,18 @@ align_and_bin_dates_seasonal <- function(
 
 .is_current_season <- function(season) (season == (sort(season) |> utils::tail(n = 1)))
 
+# Season label, e.g. "2023/24", from the year and the period (week, month or day of year) of a date
+.format_season_label <- function(year, period, start) {
+  # for start=1 (no break within year) only return the year
+  if (start <= 1) {
+    return(as.character(year))
+  }
+  # Start season in the previous year if before start (i.e. January 2024 can belong to 2023/2024 season)
+  season_start <- year - (as.numeric(period) < start)
+  # Create season label with zero padding (2006/07)
+  stringr::str_c(season_start, "/", stringr::str_pad((season_start + 1) %% 100, width = 2, pad = "0"))
+}
+
 .align_dates_seasonal_week <- function(df, dates_from, start = 28, target_year = 2024, drop_leap_week = TRUE) {
   # Make R CMD Check happy, prevent global var
   season <- current_season <- NULL
@@ -184,16 +196,7 @@ align_and_bin_dates_seasonal <- function(
         ifelse(as.numeric(week) >= start, target_year, target_year + 1), "-W", week, "-1"
       ) |>
         ISOweek::ISOweek2date(),
-      season = case_when(
-        # Missing dates have no season
-        is.na(year) ~ NA_character_,
-        # Only full years, if start = 1
-        start <= 1 ~ paste0(year),
-        # End of year
-        as.numeric(week) >= start ~ paste0(year, "/", (year + 1) %% 100),
-        # Beginning of following year
-        T ~ paste0(year - 1, "/", year %% 100)
-      ),
+      season = .format_season_label(year, week, start),
       # use arrange for current/last season
       current_season = .is_current_season(season),
       .after = {{ dates_from }}
@@ -217,16 +220,7 @@ align_and_bin_dates_seasonal <- function(
         ifelse(as.numeric(epiweek) >= start, target_year, target_year + 1), "-W", epiweek, "-1"
       ) |>
         ISOweek::ISOweek2date(),
-      season = case_when(
-        # Missing dates have no season
-        is.na(year) ~ NA_character_,
-        # Only full years, if start = 1
-        start <= 1 ~ paste0(year),
-        # End of year
-        as.numeric(epiweek) >= start ~ paste0(year, "/", (year + 1) %% 100),
-        # Beginning of following year
-        T ~ paste0(year - 1, "/", year %% 100)
-      ),
+      season = .format_season_label(year, epiweek, start),
       # use arrange for current/last season
       current_season = .is_current_season(season),
       .after = {{ dates_from }}
@@ -251,17 +245,7 @@ align_and_bin_dates_seasonal <- function(
         ifelse(as.numeric(month) >= start, target_year, target_year + 1), "-", month, "-1"
       ) |>
         lubridate::as_date(),
-      # if start <= 1
-      season = case_when(
-        # Missing dates have no season
-        is.na(year) ~ NA_character_,
-        # Only full years, if start = 1
-        start <= 1 ~ paste0(year),
-        # End of year
-        as.numeric(month) >= start ~ paste0(year, "/", (year + 1) %% 100),
-        # Beginning of following year
-        T ~ paste0(year - 1, "/", year %% 100)
-      ),
+      season = .format_season_label(year, month, start),
       # use arrange for current/last season
       current_season = .is_current_season(season),
       .after = {{ dates_from }}
@@ -280,17 +264,7 @@ align_and_bin_dates_seasonal <- function(
       date_aligned = {{ dates_from }} %m+% lubridate::years(
         ifelse(dayofyear >= start, target_year, target_year + 1) - year
       ),
-      # if start <= 1
-      season = case_when(
-        # Missing dates have no season
-        is.na(year) ~ NA_character_,
-        # Only full years, if start = 1
-        start <= 1 ~ paste0(year),
-        # End of year
-        as.numeric(dayofyear) >= start ~ paste0(year, "/", (year + 1) %% 100),
-        # Beginning of following year
-        T ~ paste0(year - 1, "/", year %% 100)
-      ),
+      season = .format_season_label(year, dayofyear, start),
       # use arrange for current/last season
       current_season = .is_current_season(season),
       .after = {{ dates_from }}

@@ -65,13 +65,17 @@ import(ggplot2)
 import(glue)
 import(lubridate)
 import(rlang)
-importFrom(cli,cli_abort)
-importFrom(cli,cli_alert_info)
-importFrom(cli,cli_alert_warning)
-importFrom(cli,cli_warn)
-importFrom(scales,censor)
-importFrom(scales,label_date)
-importFrom(scales,label_date_short)
+importFrom(cli,
+  cli_abort,
+  cli_alert_info,
+  cli_alert_warning,
+  cli_warn
+)
+importFrom(scales,
+  censor,
+  label_date,
+  label_date_short
+)
 importFrom(stringr,str_pad)
 importFrom(tidyr,uncount)
 importFrom(tidyselect,eval_select)

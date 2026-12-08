@@ -33,7 +33,7 @@ Supported date formats are \code{date} and \code{datetime} and also commonly use
 \itemize{
 \item ISO dates \code{"2024-03-09"}
 \item Month \code{"2024-03"}
-\item Week \code{"2024-W09"} or \code{"2024-W09-1"}
+\item ISO weeks \code{"2024-W09"} or \code{"2024-W09-1"}
 }}
 
 \item{dates_from}{Column name containing the dates to align and bin. Used when x is a data.frame.}

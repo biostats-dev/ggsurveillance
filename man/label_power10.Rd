@@ -35,7 +35,7 @@ Either \code{"times"} (default, displays as \eqn{1.5 \times 10^3}) or \code{"cdo
 (displays as \eqn{1.5 \cdot 10^3}). Caution: One some operation systems,
 the \code{"times"} symbol is rendered as \code{"cdot"}.}
 
-\item{...}{Additional arguments passed to \code{\link[scales:scientific_format]{scales::scientific()}}.}
+\item{...}{Additional arguments passed to \code{\link[scales:scientific]{scales::scientific()}}.}
 }
 \value{
 A label function that takes a numeric vector and returns an expression

@@ -21,7 +21,7 @@ Supported date formats are \code{date} and \code{datetime} and also commonly use
 \itemize{
 \item ISO dates \code{"2024-03-09"}
 \item Month \code{"2024-03"}
-\item Week \code{"2024-W09"} or \code{"2024-W09-1"}
+\item ISO weeks \code{"2024-W09"} or \code{"2024-W09-1"}
 }}
 
 \item{dates_from}{Column name containing the dates to bin. Used when x is a data.frame.}
@@ -71,7 +71,7 @@ The function performs several key operations:
 \enumerate{
 \item \strong{Date coercion}: Converts the date column to proper Date format
 \item \strong{Gap filling} (optional): Generates complete temporal sequences to fill missing time periods with zeros
-\item \strong{Date binning}: Rounds dates to the specified resolution using \code{\link[lubridate:round_date]{lubridate::floor_date()}}
+\item \strong{Date binning}: Rounds dates to the specified resolution using \code{\link[lubridate:floor_date]{lubridate::floor_date()}}
 \item \strong{Weight and population handling}: Processes count weights and population denominators
 \item \strong{Aggregation}: Groups by binned dates and sums weights to get counts and incidence
 }

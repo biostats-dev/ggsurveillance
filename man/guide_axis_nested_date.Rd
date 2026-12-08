@@ -42,7 +42,7 @@ Another option is \code{"squish"}, but this can result in overlapping labels.}
 \item{...}{Additional arguments passed to \code{\link[legendry:guide_axis_nested]{legendry::guide_axis_nested()}}.}
 }
 \value{
-A nested axis guide object that can be used with \code{\link[ggplot2:scale_date]{ggplot2::scale_x_date()}} etc. or \code{\link[ggplot2:guides]{ggplot2::guides()}}.
+A nested axis guide object that can be used with \code{\link[ggplot2:scale_x_date]{ggplot2::scale_x_date()}} etc. or \code{\link[ggplot2:guides]{ggplot2::guides()}}.
 }
 \description{
 A specialized axis guide for date scales that creates nested axis labels

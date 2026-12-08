@@ -13,7 +13,7 @@ geometric_mean(
 )
 }
 \arguments{
-\item{x}{A numeric or complex vector of values.}
+\item{x}{A numeric vector of values.}
 
 \item{na.rm}{Logical. If \code{FALSE} (default), the presence of zero or
 negative values triggers a warning and returns \code{NA}. If \code{TRUE},

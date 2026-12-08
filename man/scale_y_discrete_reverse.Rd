@@ -68,5 +68,5 @@ ggplot(df, aes(x = value, y = category)) +
 
 }
 \seealso{
-\code{\link[=geom_epigantt]{geom_epigantt()}}, \code{\link[ggplot2:scale_discrete]{ggplot2::scale_y_discrete()}}
+\code{\link[=geom_epigantt]{geom_epigantt()}}, \code{\link[ggplot2:scale_y_discrete]{ggplot2::scale_y_discrete()}}
 }

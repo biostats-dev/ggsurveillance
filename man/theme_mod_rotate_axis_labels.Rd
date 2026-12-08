@@ -36,7 +36,7 @@ Increase for angled multiline text (e.g. 5 for two lines at 45°).}
 
 \item{hjust, vjust}{Text justification within the rotated text element. Just ignore.}
 
-\item{...}{Arguments passed to \code{theme_mod_rotate_x_axis_labels} and \code{\link[ggplot2:element]{ggplot2::element_text()}}.}
+\item{...}{Arguments passed to \code{theme_mod_rotate_x_axis_labels} and \code{\link[ggplot2:element_text]{ggplot2::element_text()}}.}
 }
 \value{
 Changes the rotation of the axis labels by modifying the \code{axis.text} of the \code{\link[ggplot2:theme]{ggplot2::theme()}}.

@@ -44,7 +44,7 @@ Re-export from the scales package.
 \item Can be used to overwrite the default locale of date labels.
 \item \code{label_date_short()} only labels part of the dates, when they change,
 i.e. year is only labelled when the year changes.
-\item See \code{\link[scales:label_date]{scales::label_date()}} and \code{\link[scales:label_date]{scales::label_date_short()}} for more details.
+\item See \code{\link[scales:label_date]{scales::label_date()}} and \code{\link[scales:label_date_short]{scales::label_date_short()}} for more details.
 }
 }
 \examples{

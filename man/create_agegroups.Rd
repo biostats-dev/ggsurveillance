@@ -41,7 +41,7 @@ The variable \code{x} represents the lower bound of the last interval.\cr
 Default: \code{"{x}+"}. Other common styles: \code{">={x}",">{x-1}"}}
 
 \item{pad_numbers}{Logical or numeric; if numeric, pad numbers up to the specified length
-(Tip: use \code{2}, \code{TRUE} will be treated as \code{2}).
+(\code{TRUE} will be treated as \code{2}).
 Not compatible with calculations within glue formats. Default: \code{FALSE}}
 
 \item{pad_with}{Character to use for padding numbers. Default: \code{"0"}}

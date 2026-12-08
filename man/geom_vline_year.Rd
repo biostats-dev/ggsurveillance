@@ -37,7 +37,7 @@ Defaults to: \code{"01-01"} for January 1.
 \item \code{"day"} (default): Line drawn based on the specified day for each visible year.
 \item \code{"week"} or \code{"isoweek"}: Line drawn based on the Monday of the specified week for each visible year.
 (e.g., "W01" for new year or "W40" for start of influenza season)
-\item \code{"epiweek"}: same as week, but the line is drawn one day earlier (Sunday).
+\item \code{"epiweek"}: Line drawn based on the Sunday of the specified epiweek (US CDC).
 }}
 
 \item{just}{Numeric offset in days (justification). Shifts the lines from the year break date.
@@ -95,5 +95,5 @@ ggplot(plot_data_epicurve_imp, aes(x = date, weight = 2)) +
 
 }
 \seealso{
-\code{\link[=geom_epicurve]{geom_epicurve()}}, \code{\link[ggplot2:geom_abline]{ggplot2::geom_vline()}}
+\code{\link[=geom_epicurve]{geom_epicurve()}}, \code{\link[ggplot2:geom_vline]{ggplot2::geom_vline()}}
 }

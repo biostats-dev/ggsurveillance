@@ -9,7 +9,7 @@
 scale_x_continuous_diverging(
   name = waiver(),
   limits = waiver(),
-  labels = NULL,
+  labels = waiver(),
   transform = "identity",
   ...,
   breaks = waiver(),
@@ -21,7 +21,7 @@ scale_x_continuous_diverging(
 scale_y_continuous_diverging(
   name = waiver(),
   limits = waiver(),
-  labels = NULL,
+  labels = waiver(),
   transform = "identity",
   ...,
   breaks = waiver(),

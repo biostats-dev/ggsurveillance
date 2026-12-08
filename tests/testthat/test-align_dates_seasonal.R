@@ -107,6 +107,47 @@ test_that("align_dates_seasonal handles custom target years", {
   ))
 })
 
+test_that("align_dates_seasonal aligns day resolution by season", {
+  # Seasons 2022/23 and 2023/24 with the default start = 150 (end of May)
+  dates <- as.Date(c(
+    "2022-08-01", "2023-02-01",
+    "2023-06-15", "2023-12-15", "2024-01-15", "2024-03-01"
+  ))
+
+  # Default target year keeps the most recent season unchanged
+  result <- align_dates_seasonal(dates, date_resolution = "day")
+  expect_identical(
+    result$date_aligned,
+    as.Date(c(
+      "2023-08-01", "2024-02-01",
+      "2023-06-15", "2023-12-15", "2024-01-15", "2024-03-01"
+    ))
+  )
+  expect_identical(result$season, rep(c("2022/23", "2023/24"), times = c(2, 4)))
+  # Dates within a season stay in chronological order after alignment
+  expect_false(is.unsorted(result$date_aligned[result$season == "2023/24"]))
+
+  # Explicit target year: season start in target_year, season end in target_year + 1
+  result <- align_dates_seasonal(dates, date_resolution = "day", target_year = 2020)
+  expect_identical(
+    result$date_aligned,
+    as.Date(c(
+      "2020-08-01", "2021-02-01",
+      "2020-06-15", "2020-12-15", "2021-01-15", "2021-03-01"
+    ))
+  )
+
+  # start = 1 aligns calendar years, i.e. everything into the target year
+  result <- align_dates_seasonal(dates, date_resolution = "day", start = 1)
+  expect_identical(
+    result$date_aligned,
+    as.Date(c(
+      "2024-08-01", "2024-02-01",
+      "2024-06-15", "2024-12-15", "2024-01-15", "2024-03-01"
+    ))
+  )
+})
+
 test_that("align_dates_seasonal errors on invalid inputs", {
   dates <- seq(as.Date("2020-01-01"), as.Date("2024-03-01"), by = "week")
 

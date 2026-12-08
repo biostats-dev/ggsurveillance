@@ -262,7 +262,9 @@ align_and_bin_dates_seasonal <- function(
       year = lubridate::year({{ dates_from }}),
       # Replace with better logic -> leap year
       dayofyear = lubridate::yday({{ dates_from }}),
-      date_aligned = {{ dates_from }} %m+% lubridate::years((target_year - year)),
+      date_aligned = {{ dates_from }} %m+% lubridate::years(
+        ifelse(dayofyear >= start, target_year, target_year + 1) - year
+      ),
       # if start <= 1
       season = case_when(
         # Only full years, if start = 1

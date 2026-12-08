@@ -62,13 +62,14 @@ scale_x_continuous_diverging <- function(name = waiver(), limits = waiver(), lab
 
 #' @rdname scale_continuous_diverging
 #' @export
-scale_y_continuous_diverging <- function(name = waiver(), limits = NULL, labels = NULL,
+scale_y_continuous_diverging <- function(name = waiver(), limits = waiver(), labels = NULL,
                                          transform = "identity", ...,
                                          breaks = waiver(), n.breaks = NULL,
                                          expand = waiver(), position = "left") {
   labeller <- .define_diverging_labeller(labels)
 
-  limits <- limits %||% limit_symmetrical
+  # Replace with ggplot2::is_waiver(limits) for future ggplot2 versions
+  if (inherits(limits, "waiver")) limits <- limit_symmetrical
 
   ggplot2::scale_y_continuous(
     name = name,
@@ -97,4 +98,8 @@ scale_y_continuous_diverging <- function(name = waiver(), limits = NULL, labels 
 }
 
 # This function creates symmetrical limits around 0 (offset).
-limit_symmetrical <- function(x, center = 0) (max(abs(x - center)) * sign(x)) + center
+limit_symmetrical <- function(x, center = 0) {
+  limits <- c(-1, 1) * max(abs(x - center)) + center
+  # respect transform = "reverse"
+  if (x[1] > x[2]) rev(limits) else limits
+}

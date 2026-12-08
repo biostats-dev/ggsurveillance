@@ -225,6 +225,25 @@ test_that("continuous_diverging scales don't treat character labels as function 
   expect_equal(get_guide_data(p, "y")$.label, c("min", "mean", "max"))
 })
 
+test_that("limit_symmetrical returns symmetrical limits and keeps their order", {
+  expect_equal(limit_symmetrical(c(2, 5)), c(-5, 5))
+  expect_equal(limit_symmetrical(c(0, 5)), c(-5, 5))
+  expect_equal(limit_symmetrical(c(-3, 5)), c(-5, 5))
+  # transform = "reverse" passes the limits in descending order
+  expect_equal(limit_symmetrical(c(5, 2)), c(5, -5))
+  expect_equal(limit_symmetrical(c(2, 5), center = 1), c(-3, 5))
+})
+
+test_that("continuous_diverging scales use ggplot2 limits for limits = NULL", {
+  p <- ggplot(data.frame(x = c(2, 5), y = c(2, 5)), aes(x, y)) +
+    geom_point() +
+    scale_x_continuous_diverging(limits = NULL) +
+    scale_y_continuous_diverging(limits = NULL)
+
+  expect_equal(layer_scales(p)$x$get_limits(), c(2, 5))
+  expect_equal(layer_scales(p)$y$get_limits(), c(2, 5))
+})
+
 test_that("StatDiverging$compute_panel() correctly processes data", {
   # Test data with even number of factor levels
   test_data <- data.frame(

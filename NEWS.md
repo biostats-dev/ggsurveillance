@@ -1,3 +1,14 @@
+# ggsurveillance 0.5.3
+
+-   Maintenance update for `{dplyr}` and `{ggrepel}` changes.
+-   `bin_by_date()` and `align_and_bin_dates_seasonal()` now also handle expressions in `n` or `population` (e.g. `population = pop / 1e5`).
+-   Bug fixes 🐛🧹
+    -   Better handling of NA dates in `bin_by_date()` and `align_dates_seasonal()`.
+    -   Epiweek parsing and numbering fixes for: `align_dates_seasonal()` and `geom_vline_year()`.
+    -   `stat_last_value()`, `geom_label_last_value()`, `geom_text_last_value()`: The last value used for the label is now back-transformed for transformed scales (e.g. `scale_y_log10()`).
+    -   and more minor fixes.
+
+
 # ggsurveillance 0.5.2
 
 -   `{ggplot2}` 4.0.0 compatibility fixes.

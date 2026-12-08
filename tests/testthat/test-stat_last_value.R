@@ -208,15 +208,13 @@ test_that("StatLastValue$compute_group correctly processes data", {
   # Create test data
   test_data <- data.frame(
     x = 1:5,
-    y = c(10, 20, 30, 40, 50),
-    flipped_aes = FALSE
+    y = c(10, 20, 30, 40, 50)
   )
 
   # Test with basic parameters
   result <- StatLastValue$compute_group(
     data = test_data,
-    scales = list(x = list(range = list(range = c(0, 5)))),
-    flipped_aes = FALSE,
+    scales = list(x = list(range = list(range = c(0, 5))), y = scale_y_continuous()),
     nudge_rel = 0.01,
     nudge_add = 0,
     expand_rel = 0.02,
@@ -238,15 +236,13 @@ test_that("StatLastValueRepel$compute_group correctly processes data", {
   # Create test data
   test_data <- data.frame(
     x = 1:5,
-    y = c(10, 20, 30, 40, 50),
-    flipped_aes = FALSE
+    y = c(10, 20, 30, 40, 50)
   )
 
   # Test with basic parameters
   result <- StatLastValueRepel$compute_group(
     data = test_data,
-    scales = list(x = list(range = list(range = c(0, 5)))),
-    flipped_aes = FALSE,
+    scales = list(x = list(range = list(range = c(0, 5))), y = scale_y_continuous()),
     nudge_rel = 0.01,
     nudge_add = 0,
     expand_rel = 0.02,
@@ -263,4 +259,65 @@ test_that("StatLastValueRepel$compute_group correctly processes data", {
   expect_equal(result$nudge_x, 5 + 0.01 * 5)
   expect_equal(result$xmax, 5 + 0.01 * 5 + 0.02 * 5)
   expect_equal(result$label_formatted, "5 000%")
+})
+
+test_that("geom_text_last_value labels values on the original scale", {
+  p <- ggplot(data.frame(x = 1:3, y = c(10, 100, 1000)), aes(x, y)) +
+    geom_line() +
+    geom_text_last_value() +
+    geom_text_last_value(labeller = scales::label_number(big.mark = ",")) +
+    scale_y_log10()
+
+  expect_equal(layer_data(p, 2)$label, 1000)
+  # labeller formats the back-transformed value
+  expect_equal(layer_data(p, 3)$label, "1,000")
+})
+
+test_that("stat_last_value works with a discrete y axis", {
+  p <- ggplot(data.frame(x = 1:3, y = c("a", "b", "c")), aes(x, y, group = 1)) +
+    geom_point() +
+    stat_last_value()
+
+  expect_no_warning(ld <- layer_data(p, 2))
+  expect_equal(ld$x, 3)
+  expect_equal(ld$y, 3)
+})
+
+test_that("stat_last_value gives a clear error for a discrete x axis", {
+  p <- ggplot(data.frame(x = c("a", "b", "c"), y = 1:3), aes(x, y)) +
+    geom_point() +
+    stat_last_value()
+
+  expect_error(layer_data(p, 2), "continuous x-axis")
+})
+
+test_that("geom_text_last_value works with coord_flip", {
+  p <- ggplot(data.frame(x = c(10, 100, 1000), y = 1:3), aes(x, y)) +
+    geom_path() +
+    geom_text_last_value() +
+    coord_flip()
+
+  ld <- layer_data(p, 2)
+  expect_equal(ld$x0, 1000)
+  expect_equal(ld$label, 3)
+})
+
+test_that("geom_text_last_value_repel labels values on the original scale", {
+  skip_if_not_installed("ggrepel")
+
+  p <- ggplot(data.frame(x = 1:3, y = c(10, 100, 1000)), aes(x, y)) +
+    geom_line() +
+    geom_text_last_value_repel() +
+    scale_y_log10()
+
+  expect_equal(layer_data(p, 2)$label, 1000)
+})
+
+test_that("stat_last_value marks the last bar of a bar chart", {
+  # e.g. the current, still incomplete year
+  p <- ggplot(data.frame(year = 2020:2025, n = c(10, 40, 30, 50, 20, 5)), aes(year, n)) +
+    geom_col() +
+    stat_last_value(aes(y = n + max(n) * 0.05), shape = "*", size = 8)
+
+  vdiffr::expect_doppelganger("8_stat_last_value_bar_chart", p)
 })

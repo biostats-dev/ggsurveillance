@@ -73,6 +73,17 @@
 #'   ) +
 #'   scale_y_log10() +
 #'   theme_mod_disable_legend()
+#'
+#' # Annual bar chart with the running year marked with a *
+#' influenza_germany |>
+#'   dplyr::filter(AgeGroup == "00+") |>
+#'   bin_by_date(dates_from = ReportingWeek, n = Cases, date_resolution = "isoyear") |>
+#'   ggplot(aes(x = ReportingWeek, y = n)) +
+#'   geom_col() +
+#'   stat_last_value(aes(y = n + max(n) * 0.05), shape = "*", size = 8) +
+#'   scale_x_continuous(breaks = scales::breaks_width(1)) +
+#'   scale_y_cases_5er() +
+#'   labs(caption = "* Current year incomplete")
 #' @name geom_label_last_value, stat_last_value
 #' @rdname stat_last_value
 NULL
@@ -243,24 +254,18 @@ StatLastValue <- ggproto("StatLastValue", Stat,
   extra_params = c("na.rm", "nudge_rel", "nudge_add", "expand_rel", "expand_add", "labeller"),
   default_aes = aes(label = after_stat(label_formatted)),
   setup_params = function(self, data, params) {
-    params$flipped_aes <- ggplot2::has_flipped_aes(data, params, main_is_orthogonal = FALSE)
+    # No discrete scales yet
+    if (inherits(data$x, "mapped_discrete")) {
+      cli::cli_abort("stat_last_value() needs a continuous x-axis (e.g. dates or numbers).")
+    }
     params$labeller <- params$labeller %||% identity
     params
   },
-  compute_group = function(data, scales, flipped_aes = NA,
+  # No flipped orientation: for time on the y-axis use coord_flip()
+  compute_group = function(data, scales,
                            nudge_rel = 0, nudge_add = 0, expand_rel = 0, expand_add = 0,
                            labeller, ...) {
-    flipped_aes <- flipped_aes %||% any(data$flipped_aes) %||% FALSE
-
-    if (!flipped_aes) {
-      sel_scale <- scales$x
-      sel_axis <- "x-axis"
-    } else {
-      sel_scale <- scales$y
-      sel_axis <- "y-axis"
-    }
-
-    scale_width <- diff(sel_scale$range$range)
+    scale_width <- diff(scales$x$range$range)
 
     # data$label <- data$label %||% data$y
     # last y, last x? label as default after_stat?
@@ -270,7 +275,8 @@ StatLastValue <- ggproto("StatLastValue", Stat,
         x0 = x,
         x = x + nudge_rel * scale_width + nudge_add, # recalc x depending on length of x-axis (scale)
         xmax = x + expand_rel * scale_width + expand_add,
-        label_formatted = labeller(y)
+        # back-transform y (e.g. log10) to label the original value
+        label_formatted = labeller((scales$y$get_transformation()$inverse %||% identity)(y))
       )
 
     # Apply labeller to label column if it exists and is numeric
@@ -279,7 +285,7 @@ StatLastValue <- ggproto("StatLastValue", Stat,
         dplyr::mutate(label = labeller(label))
     }
 
-    ggplot2::flip_data(data, flipped_aes)
+    data
   },
   dropped_aes = "weight"
 )
@@ -291,20 +297,10 @@ StatLastValue <- ggproto("StatLastValue", Stat,
 #' @usage NULL
 #' @export
 StatLastValueRepel <- ggproto("StatLastValueRepel", StatLastValue,
-  compute_group = function(data, scales, flipped_aes = NA,
+  compute_group = function(data, scales,
                            nudge_rel = 0, nudge_add = 0, expand_rel = 0, expand_add = 0,
                            labeller, ...) {
-    flipped_aes <- flipped_aes %||% any(data$flipped_aes) %||% FALSE
-
-    if (!flipped_aes) {
-      sel_scale <- scales$x
-      sel_axis <- "x-axis"
-    } else {
-      sel_scale <- scales$y
-      sel_axis <- "y-axis"
-    }
-
-    scale_width <- diff(sel_scale$range$range)
+    scale_width <- diff(scales$x$range$range)
 
     data <- data |>
       dplyr::slice_max(order_by = x, n = 1, with_ties = FALSE) |> # warning? return only 1?
@@ -313,7 +309,8 @@ StatLastValueRepel <- ggproto("StatLastValueRepel", StatLastValue,
         x = x,
         nudge_x = x + nudge_rel * scale_width + nudge_add, # Nudging for ggrepel (new x coordinate)
         xmax = nudge_x + expand_rel * scale_width + expand_add, # Force extension of the x-axis scale limits
-        label_formatted = labeller(y)
+        # back-transform y (e.g. log10) to label the original value
+        label_formatted = labeller((scales$y$get_transformation()$inverse %||% identity)(y))
       )
 
     # Apply labeller to label column if it exists and is numeric
@@ -322,6 +319,6 @@ StatLastValueRepel <- ggproto("StatLastValueRepel", StatLastValue,
         dplyr::mutate(label = labeller(label))
     }
 
-    ggplot2::flip_data(data, flipped_aes)
+    data
   }
 )

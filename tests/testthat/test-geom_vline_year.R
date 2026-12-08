@@ -246,6 +246,28 @@ test_that("Test draw_panel of GeomVline directly", {
   expect_identical(result$x, as.numeric(as_datetime("2023-01-02")) + -3.5 * 60 * 60 * 24)
 })
 
+test_that("geom_vline_year places epiweek lines at the start of epiweek 1", {
+  # 4 January 2026 is a Sunday, so epiweek 1 starts on 2026-01-04
+  p <- ggplot(data.frame(date = as.Date(c("2025-12-01", "2026-02-01"))), aes(date, 1)) +
+    geom_point() +
+    geom_vline_year(break_type = "epiweek")
+  expect_equal(layer_data(p, 2)$xintercept, as.numeric(as.Date("2026-01-04")) - 3.5)
+
+  # 4 January 2025 is a Saturday, so epiweek 1 starts on 2024-12-29 (already correct)
+  p <- ggplot(data.frame(date = as.Date(c("2024-12-01", "2025-02-01"))), aes(date, 1)) +
+    geom_point() +
+    geom_vline_year(break_type = "epiweek")
+  expect_equal(layer_data(p, 2)$xintercept, as.numeric(as.Date("2024-12-29")) - 3.5)
+})
+
+test_that("geom_vline_year draws week 1 lines that start in the previous December", {
+  # 2025-W01 starts on Monday 2024-12-30
+  p <- ggplot(data.frame(date = as.Date(c("2024-11-01", "2024-12-31"))), aes(date, 1)) +
+    geom_point() +
+    geom_vline_year(break_type = "week")
+  expect_equal(layer_data(p, 2)$xintercept, as.numeric(as.Date("2024-12-30")) - 3.5)
+})
+
 test_that("calc_visible_years handles date ranges correctly", {
   # Test basic date range spanning multiple years
   range <- as_date(c("2023-06-01", "2025-06-01"))

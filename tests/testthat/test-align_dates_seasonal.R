@@ -148,6 +148,21 @@ test_that("align_dates_seasonal aligns day resolution by season", {
   )
 })
 
+test_that("align_dates_seasonal handles missing dates", {
+  # Seasons 2022/23 and 2023/24 for all default start points, plus one missing date
+  dates <- as.Date(c("2022-10-03", "2023-10-02", "2024-01-08", NA))
+
+  for (date_res in c("week", "epiweek", "month", "day")) {
+    expect_no_warning(result <- align_dates_seasonal(dates, date_resolution = date_res))
+
+    # NA rows are kept, have no season and don't affect the current season
+    expect_identical(nrow(result), 4L, label = date_res)
+    expect_identical(result$season, c("2022/23", "2023/24", "2023/24", NA), label = date_res)
+    expect_identical(result$current_season, c(FALSE, TRUE, TRUE, NA), label = date_res)
+    expect_true(is.na(result$date_aligned[4]), label = date_res)
+  }
+})
+
 test_that("align_dates_seasonal errors on invalid inputs", {
   dates <- seq(as.Date("2020-01-01"), as.Date("2024-03-01"), by = "week")
 

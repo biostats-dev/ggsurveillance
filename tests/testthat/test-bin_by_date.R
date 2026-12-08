@@ -42,6 +42,28 @@ test_that("bin_by_date date coercion works with .coerce_to_date", {
   }
 })
 
+test_that(".coerce_to_date keeps missing values in character dates", {
+  expected <- as.Date(c("2024-03-04", NA))
+
+  expect_no_warning(expect_identical(.coerce_to_date(c("2024-03-04", NA)), expected))
+  expect_no_warning(expect_identical(.coerce_to_date(c("2024-03", NA)), as.Date(c("2024-03-01", NA))))
+  expect_no_warning(expect_identical(.coerce_to_date(c("2024-W10", NA)), expected))
+  expect_no_warning(expect_identical(.coerce_to_date(c("2024-W10-1", NA)), expected))
+})
+
+test_that("bin_by_date counts missing character week dates in their own bin", {
+  df <- data.frame(date = c("2024-W10", "2024-W12", NA), cases = c(2, 3, 1))
+
+  result <- bin_by_date(df, date, n = cases)
+  expect_identical(result$date, as.Date(c("2024-03-04", "2024-03-18", NA)))
+  expect_identical(result$n, c(2, 3, 1))
+
+  # Gap filling adds the empty week and keeps the NA bin
+  result <- bin_by_date(df, date, n = cases, fill_gaps = TRUE)
+  expect_identical(result$date, as.Date(c("2024-03-04", "2024-03-11", "2024-03-18", NA)))
+  expect_identical(result$n, c(2, 0, 3, 1))
+})
+
 test_that("bin_by_date handles different date resolutions correctly", {
   dates <- seq(as.Date("2023-01-01"), as.Date("2024-12-31"), by = "day") # 2 years: 2023-2024
   df <- data.frame(date = dates, cases = 1)

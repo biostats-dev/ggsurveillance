@@ -26,9 +26,11 @@ Supported date formats are \code{date} and \code{datetime} and also commonly use
 
 \item{dates_from}{Column name containing the dates to bin. Used when x is a data.frame.}
 
-\item{n}{Numeric column with case counts (or weights). Supports quoted and unquoted column names.}
+\item{n}{Numeric column with case counts (or weights). Supports quoted and unquoted column names
+or an expression (e.g. \code{cases * 2}).}
 
-\item{population}{A number or a numeric column with the population size. Used to calculate the incidence.}
+\item{population}{A number, a numeric column (quoted or unquoted) or an expression (e.g. \code{pop / 1e5})
+with the population size. Used to calculate the incidence.}
 
 \item{fill_gaps}{Logical; If \code{TRUE}, gaps in the time series will be filled with 0 cases.
 Useful for ensuring complete time series without missing periods. Defaults to \code{FALSE}.}

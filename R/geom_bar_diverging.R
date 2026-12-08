@@ -401,7 +401,7 @@ StatDiverging <- ggplot2::ggproto("StatDiverging", Stat,
     data |>
       # Distinct by the same variables as in split() above
       dplyr::distinct(group, diverging_groups, .keep_all = TRUE) |>
-      arrange(x, diverging_groups, groups) |>
+      arrange(x, diverging_groups, group) |>
       select(-x) |>
       right_join(stats, by = c("group", "diverging_groups")) -> data
 

@@ -260,3 +260,10 @@ test_that("scale_y_cases_5er: .auto_pretty", {
   expect_identical(.auto_pretty(n = 3, min.n = 1)(1:200), (0:4) * 50)
   expect_identical(.auto_pretty(n = 3, min.n = 1, high.u.bias = 10^10)(1:200), (0:2) * 100)
 })
+
+test_that("geom_epicurve does not scale an explicit width by relative.width", {
+  df <- data.frame(date = as.Date("2024-01-01") + c(0, 7, 14))
+  p <- ggplot(df, aes(x = date)) + geom_epicurve(date_resolution = "week", width = 4, relative.width = 0.5)
+  d <- layer_data(p)
+  expect_equal(unique(d$xmax - d$xmin), 4)
+})

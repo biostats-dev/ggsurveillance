@@ -63,9 +63,11 @@ are dropped if they are not in the most recent season. Set to \code{FALSE} to re
 Dropping week 53 from historical data is the most common approach. Otherwise historical data for week 53 would
 map to week 52 if the target season has no leap week, resulting in a doubling of the case counts.}
 
-\item{n}{Numeric column with case counts (or weights). Supports quoted and unquoted column names.}
+\item{n}{Numeric column with case counts (or weights). Supports quoted and unquoted column names
+or an expression (e.g. \code{cases * 2}).}
 
-\item{population}{A number or a numeric column with the population size. Used to calculate the incidence.}
+\item{population}{A number, a numeric column (quoted or unquoted) or an expression (e.g. \code{pop / 1e5})
+with the population size. Used to calculate the incidence.}
 
 \item{fill_gaps}{Logical; If \code{TRUE}, gaps in the time series will be filled with 0 cases.
 Useful for ensuring complete time series without missing periods. Defaults to \code{FALSE}.}

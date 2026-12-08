@@ -12,8 +12,10 @@
 #'   * Month `"2024-03"`
 #'   * ISO weeks `"2024-W09"` or `"2024-W09-1"`
 #' @param dates_from Column name containing the dates to bin. Used when x is a data.frame.
-#' @param n Numeric column with case counts (or weights). Supports quoted and unquoted column names.
-#' @param population A number or a numeric column with the population size. Used to calculate the incidence.
+#' @param n Numeric column with case counts (or weights). Supports quoted and unquoted column names
+#' or an expression (e.g. `cases * 2`).
+#' @param population A number, a numeric column (quoted or unquoted) or an expression (e.g. `pop / 1e5`)
+#' with the population size. Used to calculate the incidence.
 #' @param fill_gaps Logical; If `TRUE`, gaps in the time series will be filled with 0 cases.
 #' Useful for ensuring complete time series without missing periods. Defaults to `FALSE`.
 #' @param date_resolution Character string specifying the time unit for date aggregation.
@@ -110,13 +112,9 @@ bin_by_date <- function(
     )
   }
 
-  if (!rlang::quo_is_symbol(rlang::enquo(n))) {
-    if (is.character(n)) n <- rlang::sym(n)
-  }
-
-  if (!rlang::quo_is_symbol(rlang::enquo(population))) {
-    if (is.character(population)) population <- rlang::sym(population)
-  }
+  # Quoted column names ("cases") are turned into symbols
+  if (is.character(rlang::quo_get_expr(rlang::enquo(n)))) n <- rlang::sym(n)
+  if (is.character(rlang::quo_get_expr(rlang::enquo(population)))) population <- rlang::sym(population)
 
   if (!is.na(date_resolution) & date_resolution == "isoweek") {
     date_resolution <- "week"

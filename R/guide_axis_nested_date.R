@@ -127,7 +127,7 @@ key_range_date <- function(sep = "[^[:alnum:]]+", reverse = FALSE, mode = "simpl
       dplyr::group_by(.level) |>
       dplyr::mutate(
         diff = ifelse(.level != 0, start - lag(end, default = start[1]), 0),
-        diff = ifelse(n() > 1, c(diff[2], diff[2:n()]), res), # drop leading 0
+        diff = if (n() > 1) c(diff[2], diff[2:n()]) else res, # drop leading 0
         start = start - diff * pad_date, # group_by, arrange, lag, diff, *pad_date
         end = end + lead(diff, default = diff[n()]) * pad_date,
         diff = NULL

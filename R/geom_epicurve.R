@@ -238,10 +238,10 @@ StatBinDate <- ggplot2::ggproto("StatBinDate", Stat,
     has_x <- !(is.null(data$x) && is.null(params$x))
     has_y <- !(is.null(data$y) && is.null(params$y))
     if (!has_x && !has_y) {
-      cli::cli_abort("stat_epicurve requires an x or y aesthetic.")
+      cli::cli_abort("stat_bin_date requires an x or y aesthetic.")
     }
     if (has_x && has_y) {
-      cli::cli_abort("stat_epicurve must only have an x or y aesthetic.")
+      cli::cli_abort("stat_bin_date must only have an x or y aesthetic.")
     }
 
     params
@@ -281,15 +281,6 @@ StatBinDate <- ggplot2::ggproto("StatBinDate", Stat,
       trans <- scales::transform_date()
       cli::cli_warn("{sel_scale$aesthetics[1]}-axis is not date or datetime. Assuming date scale.")
     }
-    # Drop missing x
-    complete <- stats::complete.cases(data$x)
-    data <- data |> dplyr::filter(complete)
-    if (!all(complete) && !params$na.rm) {
-      cli::cli_warn(paste0(
-        "Removed {sum(!complete)} row{?s} containing missing values (geom_epicurve)."
-      ))
-    }
-
     data$weight <- data$weight %||% rep(1, length(data$x))
 
     if (!is.na(date_resolution)) {
@@ -370,10 +361,6 @@ GeomEpicurve <- ggplot2::ggproto("GeomEpicurve", GeomBar,
     # Full (100%) width bars
     params$relative.width <- params$relative.width %||% 1
 
-    if (!is.null(params$colour)) {
-      data$colour <- params$colour
-    }
-
     if (!dplyr::between(params$relative.width, 0, 1)) {
       cli::cli_warn("relative.width is {params$relative.width}.
                              relative.width should be between 0 and 1 (geom_epicurve).")
@@ -407,7 +394,7 @@ GeomEpicurve <- ggplot2::ggproto("GeomEpicurve", GeomBar,
       data |>
         dplyr::select(-just, -width) |>
         dplyr::left_join(data_width, by = "x") |>
-        dplyr::mutate(width = params$width %||% width * params$relative.width) -> data
+        dplyr::mutate(width = params$width %||% (width * params$relative.width)) -> data
     } else {
       data$width <- params$width %||% (resolution(data$x) * params$relative.width)
     }
@@ -420,7 +407,7 @@ GeomEpicurve <- ggplot2::ggproto("GeomEpicurve", GeomBar,
 
     if (max_bar_height[1] > 200) {
       cli::cli_alert_warning(
-        "To many observations per date. If you experience problems, please use color = NA to disable outlines (geom_epicurve)."
+        "Too many observations per date. If you experience problems, please use color = NA to disable outlines (geom_epicurve)."
       )
     }
 
@@ -433,7 +420,7 @@ GeomEpicurve <- ggplot2::ggproto("GeomEpicurve", GeomBar,
     x_width <- diff(range(data$x)) / data[1, ]$width
     if (x_width > 300) {
       cli::cli_alert_warning(
-        "To many bars. If you experience problems, please change date_resolution to a lower resolution or use color = NA to disable outlines (geom_epicurve)."
+        "Too many bars. If you experience problems, please change date_resolution to a lower resolution or use color = NA to disable outlines (geom_epicurve)."
       )
     }
 

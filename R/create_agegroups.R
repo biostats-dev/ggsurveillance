@@ -145,7 +145,7 @@ create_agegroups <- function(
   }
 
   if (!return_factor) {
-    agegroups <- as.character(agegroups, na_label)
+    agegroups <- as.character(agegroups)
   }
 
   return(agegroups)

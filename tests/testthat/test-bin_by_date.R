@@ -338,3 +338,10 @@ test_that(".coerce_to_date reads week text as ISO 8601 week dates", {
   expect_equal(.coerce_to_date("2026-W01-1"), as.Date("2025-12-29"))
   expect_equal(.coerce_to_date("2026-W01-3"), as.Date("2025-12-31"))
 })
+
+test_that("bin_by_date accepts expressions for n and population", {
+  df <- data.frame(d = as.Date("2024-01-01") + 0:3, cases = 1:4, pop = 1000)
+  res <- bin_by_date(df, d, n = cases * 2, population = pop / 100)
+  expect_equal(res$n, 20)
+  expect_equal(res$incidence, 2)
+})

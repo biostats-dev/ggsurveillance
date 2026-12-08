@@ -206,6 +206,25 @@ test_that("diverging bar charts with continuous y", {
   vdiffr::expect_doppelganger("7_geom_area_diverging_2", p2)
 })
 
+test_that("scale_x_continuous_diverging accepts a character vector of labels", {
+  expect_no_error(
+    p <- ggplot(data.frame(x = c(-2, 2), y = 1:2), aes(x, y)) +
+      geom_point() +
+      scale_x_continuous_diverging(breaks = c(-2, 0, 2), labels = c("a", "b", "c"))
+  )
+  expect_equal(get_guide_data(p, "x")$.label, c("a", "b", "c"))
+})
+
+test_that("continuous_diverging scales don't treat character labels as function names", {
+  p <- ggplot(data.frame(x = c(-2, 2), y = c(-2, 2)), aes(x, y)) +
+    geom_point() +
+    scale_x_continuous_diverging(breaks = c(-2, 0, 2), labels = c("min", "mean", "max")) +
+    scale_y_continuous_diverging(breaks = c(-2, 0, 2), labels = c("min", "mean", "max"))
+
+  expect_equal(get_guide_data(p, "x")$.label, c("min", "mean", "max"))
+  expect_equal(get_guide_data(p, "y")$.label, c("min", "mean", "max"))
+})
+
 test_that("StatDiverging$compute_panel() correctly processes data", {
   # Test data with even number of factor levels
   test_data <- data.frame(

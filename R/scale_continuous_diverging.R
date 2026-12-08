@@ -42,18 +42,7 @@ scale_x_continuous_diverging <- function(name = waiver(), limits = waiver(), lab
                                          transform = "identity", ...,
                                          breaks = waiver(), n.breaks = NULL,
                                          expand = waiver(), position = "bottom") {
-  if (!is.null(labels)) {
-    # if labels are a list of functions compose, else treat them as labels
-    if (
-      any(sapply(c(labeller), is.function)) ||
-        all(sapply(as.character(labeller), exists, mode = "function"))) {
-      labeller <- do.call(scales::compose_label, c(abs, labels))
-    } else {
-      labeller <- labels
-    }
-  } else {
-    labeller <- abs
-  }
+  labeller <- .define_diverging_labeller(labels)
 
   # Replace with ggplot2::is_waiver(limits) for future ggplot2 versions
   if (inherits(limits, "waiver")) limits <- limit_symmetrical
@@ -77,18 +66,7 @@ scale_y_continuous_diverging <- function(name = waiver(), limits = NULL, labels 
                                          transform = "identity", ...,
                                          breaks = waiver(), n.breaks = NULL,
                                          expand = waiver(), position = "left") {
-  if (!is.null(labels)) {
-    # if labels are a list of functions compose, else treat them as labels
-    if (
-      any(sapply(c(labels), is.function)) ||
-        all(sapply(as.character(labels), exists, mode = "function"))) {
-      labeller <- do.call(scales::compose_label, c(abs, labels))
-    } else {
-      labeller <- labels
-    }
-  } else {
-    labeller <- abs
-  }
+  labeller <- .define_diverging_labeller(labels)
 
   limits <- limits %||% limit_symmetrical
 
@@ -103,6 +81,19 @@ scale_y_continuous_diverging <- function(name = waiver(), limits = NULL, labels 
     expand = expand,
     position = position
   )
+}
+
+# Labeller for diverging scales: labels show absolute values, i.e. without the sign
+.define_diverging_labeller <- function(labels) {
+  # labels are transformed with abs to remove the sign by default
+  if (is.null(labels) || inherits(labels, "waiver")) {
+    abs
+  # if labels are a list of functions compose, else treat them as labels
+  } else if (is.function(labels) || (is.list(labels) && all(vapply(labels, is.function, logical(1))))) {
+    do.call(scales::compose_label, c(abs, labels))
+  } else {
+    labels
+  }
 }
 
 # This function creates symmetrical limits around 0 (offset).

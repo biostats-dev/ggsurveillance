@@ -21,7 +21,7 @@ geometric_mean(
 
 - x:
 
-  A numeric or complex vector of values.
+  A numeric vector of values.
 
 - na.rm:
 

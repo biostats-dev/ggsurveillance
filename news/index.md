@@ -1,5 +1,31 @@
 # Changelog
 
+## ggsurveillance 0.5.3
+
+- Maintenance update for [dplyr](https://dplyr.tidyverse.org) and
+  [ggrepel](https://ggrepel.slowkow.com/) changes.
+- [`bin_by_date()`](https://ggsurveillance.biostats.dev/reference/bin_by_date.md)
+  and
+  [`align_and_bin_dates_seasonal()`](https://ggsurveillance.biostats.dev/reference/align_dates_seasonal.md)
+  now also handle expressions in `n` or `population`
+  (e.g. `population = pop / 1e5`).
+- Bug fixes 🐛🧹
+  - Better handling of NA dates in
+    [`bin_by_date()`](https://ggsurveillance.biostats.dev/reference/bin_by_date.md)
+    and
+    [`align_dates_seasonal()`](https://ggsurveillance.biostats.dev/reference/align_dates_seasonal.md).
+  - Epiweek parsing and numbering fixes for:
+    [`align_dates_seasonal()`](https://ggsurveillance.biostats.dev/reference/align_dates_seasonal.md)
+    and
+    [`geom_vline_year()`](https://ggsurveillance.biostats.dev/reference/geom_vline_year.md).
+  - [`stat_last_value()`](https://ggsurveillance.biostats.dev/reference/stat_last_value.md),
+    [`geom_label_last_value()`](https://ggsurveillance.biostats.dev/reference/stat_last_value.md),
+    [`geom_text_last_value()`](https://ggsurveillance.biostats.dev/reference/stat_last_value.md):
+    The last value used for the label is now back-transformed for
+    transformed scales
+    (e.g. [`scale_y_log10()`](https://ggplot2.tidyverse.org/reference/scale_continuous.html)).
+  - and more minor fixes.
+
 ## ggsurveillance 0.5.2
 
 CRAN release: 2025-11-27

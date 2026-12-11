@@ -13,7 +13,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">ggsurveillance</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.5.2</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.5.3</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -43,6 +43,19 @@
       <small>Source: <a href="https://github.com/biostats-dev/ggsurveillance/blob/main/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
     </div>
 
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="0.5.3" id="ggsurveillance-053">ggsurveillance 0.5.3<a class="anchor" aria-label="anchor" href="#ggsurveillance-053"></a></h2>
+<ul><li>Maintenance update for <a href="https://dplyr.tidyverse.org" class="external-link">dplyr</a> and <a href="https://ggrepel.slowkow.com/" class="external-link">ggrepel</a> changes.</li>
+<li>
+<code><a href="../reference/bin_by_date.html">bin_by_date()</a></code> and <code><a href="../reference/align_dates_seasonal.html">align_and_bin_dates_seasonal()</a></code> now also handle expressions in <code>n</code> or <code>population</code> (e.g. <code>population = pop / 1e5</code>).</li>
+<li>Bug fixes 🐛🧹
+<ul><li>Better handling of NA dates in <code><a href="../reference/bin_by_date.html">bin_by_date()</a></code> and <code><a href="../reference/align_dates_seasonal.html">align_dates_seasonal()</a></code>.</li>
+<li>Epiweek parsing and numbering fixes for: <code><a href="../reference/align_dates_seasonal.html">align_dates_seasonal()</a></code> and <code><a href="../reference/geom_vline_year.html">geom_vline_year()</a></code>.</li>
+<li>
+<code><a href="../reference/stat_last_value.html">stat_last_value()</a></code>, <code><a href="../reference/stat_last_value.html">geom_label_last_value()</a></code>, <code><a href="../reference/stat_last_value.html">geom_text_last_value()</a></code>: The last value used for the label is now back-transformed for transformed scales (e.g. <code><a href="https://ggplot2.tidyverse.org/reference/scale_continuous.html" class="external-link">scale_y_log10()</a></code>).</li>
+<li>and more minor fixes.</li>
+</ul></li>
+</ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.5.2" id="ggsurveillance-052">ggsurveillance 0.5.2<a class="anchor" aria-label="anchor" href="#ggsurveillance-052"></a></h2><p class="text-muted">CRAN release: 2025-11-27</p>
 <ul><li>

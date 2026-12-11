@@ -71,16 +71,6 @@ library(tidyr)
 library(outbreaks)
 library(ggplot2)
 
-# Change locale of date labels to Italian
-sars_canada_2003 |> # SARS dataset from outbreaks
-  pivot_longer(starts_with("cases"), names_prefix = "cases_", names_to = "origin") |>
-  ggplot(aes(x = date, weight = value, fill = origin)) +
-  geom_epicurve(date_resolution = "week") +
-  scale_x_date(labels = label_date("%B %Y", locale = "it"), date_breaks = "1 month") +
-  scale_y_cases_5er() +
-  theme_classic()
-
-
 # label_date_short()
 sars_canada_2003 |> # SARS dataset from outbreaks
   pivot_longer(starts_with("cases"), names_prefix = "cases_", names_to = "origin") |>
@@ -90,4 +80,13 @@ sars_canada_2003 |> # SARS dataset from outbreaks
   scale_y_cases_5er() +
   theme_classic()
 
+
+# Change locale of date labels to Italian
+sars_canada_2003 |> # SARS dataset from outbreaks
+  pivot_longer(starts_with("cases"), names_prefix = "cases_", names_to = "origin") |>
+  ggplot(aes(x = date, weight = value, fill = origin)) +
+  geom_epicurve(date_resolution = "week") +
+  scale_x_date(labels = label_date("%B %Y", locale = "it"), date_breaks = "1 month") +
+  scale_y_cases_5er() +
+  theme_classic()
 ```

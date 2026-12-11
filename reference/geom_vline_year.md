@@ -62,8 +62,8 @@ geom_hline_year(
     specified week for each visible year. (e.g., "W01" for new year or
     "W40" for start of influenza season)
 
-  - `"epiweek"`: same as week, but the line is drawn one day earlier
-    (Sunday).
+  - `"epiweek"`: Line drawn based on the Sunday of the specified epiweek
+    (US CDC).
 
 - just:
 

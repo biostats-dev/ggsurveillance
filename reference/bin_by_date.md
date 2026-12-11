@@ -37,7 +37,7 @@ bin_by_date(
 
   - Month `"2024-03"`
 
-  - Week `"2024-W09"` or `"2024-W09-1"`
+  - ISO weeks `"2024-W09"` or `"2024-W09-1"`
 
 - dates_from:
 
@@ -46,12 +46,13 @@ bin_by_date(
 - n:
 
   Numeric column with case counts (or weights). Supports quoted and
-  unquoted column names.
+  unquoted column names or an expression (e.g. `cases * 2`).
 
 - population:
 
-  A number or a numeric column with the population size. Used to
-  calculate the incidence.
+  A number, a numeric column (quoted or unquoted) or an expression (e.g.
+  `pop / 1e5`) with the population size. Used to calculate the
+  incidence.
 
 - fill_gaps:
 

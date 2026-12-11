@@ -269,4 +269,16 @@ ggplot(economics_long, aes(x = date, y = value, color = variable)) +
   ) +
   scale_y_log10() +
   theme_mod_disable_legend()
+
+
+# Annual bar chart with the running year marked with a *
+influenza_germany |>
+  dplyr::filter(AgeGroup == "00+") |>
+  bin_by_date(dates_from = ReportingWeek, n = Cases, date_resolution = "isoyear") |>
+  ggplot(aes(x = ReportingWeek, y = n)) +
+  geom_col() +
+  stat_last_value(aes(y = n + max(n) * 0.05), shape = "*", size = 8) +
+  scale_x_continuous(breaks = scales::breaks_width(1)) +
+  scale_y_cases_5er() +
+  labs(caption = "* Current year incomplete")
 ```

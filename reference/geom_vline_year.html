@@ -21,7 +21,7 @@ geom_hline_year() draws horizontal lines at the turn of each year
 
     <a class="navbar-brand me-2" href="../index.html">ggsurveillance</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.5.2</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.5.3</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -98,7 +98,7 @@ Defaults to: <code>"01-01"</code> for January 1.
 <dd><p>String specifying the type of break to use. Options are:</p><ul><li><p><code>"day"</code> (default): Line drawn based on the specified day for each visible year.</p></li>
 <li><p><code>"week"</code> or <code>"isoweek"</code>: Line drawn based on the Monday of the specified week for each visible year.
 (e.g., "W01" for new year or "W40" for start of influenza season)</p></li>
-<li><p><code>"epiweek"</code>: same as week, but the line is drawn one day earlier (Sunday).</p></li>
+<li><p><code>"epiweek"</code>: Line drawn based on the Sunday of the specified epiweek (US CDC).</p></li>
 </ul></dd>
 
 

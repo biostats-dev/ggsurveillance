@@ -11,13 +11,13 @@ Source:
 [`DESCRIPTION`](https://github.com/biostats-dev/ggsurveillance/blob/main/DESCRIPTION)
 
 Bartel A (2026). *ggsurveillance: Tools for Outbreak
-Investigation/Infectious Disease Surveillance*. R package version 0.5.2,
+Investigation/Infectious Disease Surveillance*. R package version 0.5.3,
 <https://ggsurveillance.biostats.dev>.
 
     @Manual{,
       title = {ggsurveillance: Tools for Outbreak Investigation/Infectious Disease Surveillance},
       author = {Alexander Bartel},
       year = {2026},
-      note = {R package version 0.5.2},
+      note = {R package version 0.5.3},
       url = {https://ggsurveillance.biostats.dev},
     }

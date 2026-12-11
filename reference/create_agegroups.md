@@ -72,8 +72,8 @@ create_agegroups(
 - pad_numbers:
 
   Logical or numeric; if numeric, pad numbers up to the specified length
-  (Tip: use `2`, `TRUE` will be treated as `2`). Not compatible with
-  calculations within glue formats. Default: `FALSE`
+  (`TRUE` will be treated as `2`). Not compatible with calculations
+  within glue formats. Default: `FALSE`
 
 - pad_with:
 
